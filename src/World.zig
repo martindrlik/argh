@@ -71,6 +71,30 @@ pub fn draw(self: *World, alpha: float, elapsed_seconds: float) void {
     for (&self.layers) |*layer| switch (layer.*) {
         .game => |game| game.draw(alpha),
     };
+
+    self.drawHoweredTile();
+}
+
+fn drawHoweredTile(self: *const World) void {
+    if (!rl.isCursorOnScreen()) return;
+
+    const mouse = rl.getScreenToWorld2D(rl.getMousePosition(), self.camera);
+    const map = core.Vector.map_size;
+    if (mouse.x < 0 or mouse.x >= map.h or
+        mouse.y < 0 or mouse.y >= map.v) return;
+
+    const width: rl.float = @floatFromInt(screen.Vector.tile.h);
+    const height: rl.float = @floatFromInt(screen.Vector.tile.v);
+
+    const column = @floor(mouse.x / width);
+    const row = @floor(mouse.y / height);
+
+    rl.drawRectangleLinesEx(.{
+        .width = width,
+        .height = height,
+        .x = column * width,
+        .y = row * height,
+    }, 2, .yellow);
 }
 
 pub fn cameraInit() Camera2D {

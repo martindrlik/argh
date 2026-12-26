@@ -1,9 +1,8 @@
 const std = @import("std");
 const Duration = std.Io.Duration;
 
-const rl = @import("raylib");
-
 const core = @import("core.zig");
+const rl = core.rl;
 const Engine = core.Engine;
 const Entity = core.Entity;
 const Layer = core.Layer;
@@ -37,14 +36,17 @@ input: Input,
 is_grounded: bool,
 position: Position,
 properties: Properties,
+texture: rl.Texture2D,
 velocity: Vector,
+walk_time: float = 0,
 
-pub fn new(position: Position, is_grounded: bool) Player {
+pub fn new(position: Position, is_grounded: bool, texture: rl.Texture2D) Player {
     return .{
         .input = .none,
         .is_grounded = is_grounded,
         .position = position,
         .properties = .player,
+        .texture = texture,
         .velocity = .zero,
     };
 }
@@ -62,6 +64,14 @@ pub fn physicsStep(self: *Player, layer: *Layer) void {
     self.jump();
     self.horizontalMovement(layer);
     self.verticalMovement(layer);
+
+    self.walk_time = if (self.isWalking())
+        @mod(
+            self.walk_time + physics_step_seconds,
+            0.2,
+        )
+    else
+        0;
 }
 
 fn jump(self: *Player) void {
@@ -252,5 +262,30 @@ pub fn draw(
     alpha: float,
 ) void {
     const rec = self.position.screenRectangle(self.properties.size, alpha);
-    rl.drawRectangleRec(rec, .blue);
+
+    const frame: u8 = if (!self.isWalking())
+        0
+    else if (self.walk_time < 0.1)
+        1
+    else
+        2;
+
+    const source = rl.Rectangle{
+        .x = @as(rl.float, @floatFromInt(frame)) * 32,
+        .y = 0,
+        .width = 32,
+        .height = 32,
+    };
+
+    rl.drawTextureRec(
+        self.texture,
+        source,
+        .{ .x = rec.x, .y = rec.y },
+        .white,
+    );
+}
+
+fn isWalking(self: *const Player) bool {
+    return self.is_grounded and
+        self.position.current.h != self.position.previous.h;
 }

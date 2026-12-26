@@ -9,17 +9,18 @@ const Engine = core.Engine;
 const Entity = core.Entity;
 const Player = core.Player;
 const screen = core.screen;
+const Textures = core.Textures;
 const loader = @import("loader.zig");
 
 const GameLayer = @This();
 
 entities: [screen.Vector.map_tile_size.h * screen.Vector.map_tile_size.v]Entity,
 
-pub fn load(io: Io, file_path: []const u8) !GameLayer {
+pub fn load(io: Io, textures: *const Textures, file_path: []const u8) !GameLayer {
     var game = GameLayer{
         .entities = undefined,
     };
-    try loader.loadGameLevel(io, file_path, &game);
+    try loader.loadGameLevel(io, textures, file_path, &game);
     return game;
 }
 

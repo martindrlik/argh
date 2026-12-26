@@ -10,10 +10,11 @@ const float = core.float;
 const screen_size = core.screen.Vector.screen;
 
 pub fn main(init: std.process.Init) !void {
-    var engine: Engine = try .init(init.io);
-
     rl.initWindow(screen_size.h, screen_size.v, "argh");
     defer rl.closeWindow();
+
+    var engine: Engine = try .init(init.io);
+    defer engine.deinit();
 
     rl.setTargetFPS(120);
 

@@ -5,6 +5,7 @@ const Duration = std.Io.Duration;
 const core = @import("core.zig");
 const Layer = core.Layer;
 const ScreenVector = core.ScreenVector;
+const Textures = core.Textures;
 const World = core.World;
 const float = core.float;
 
@@ -14,14 +15,27 @@ pub const physics_step: std.Io.Duration = .fromNanoseconds((std.time.ns_per_s + 
 pub const physics_step_seconds = @as(f64, @floatFromInt(physics_step.nanoseconds)) / std.time.ns_per_s;
 
 accumulator: Duration = .zero,
+textures: Textures,
 worlds: [1]World,
 
 pub fn init(io: Io) !Engine {
+    const textures = try Textures.init();
+    errdefer textures.deinit();
+
+    const world = try World.init(
+        io,
+        &textures,
+        "assets/maps/level_1.txt",
+    );
+
     return .{
-        .worlds = .{
-            try World.init(io, "assets/maps/level_1.txt"),
-        },
+        .textures = textures,
+        .worlds = .{world},
     };
+}
+
+pub fn deinit(self: *const Engine) void {
+    self.textures.deinit();
 }
 
 pub fn queryMut(self: *Engine, comptime T: type) ?*T {

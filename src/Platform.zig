@@ -1,9 +1,8 @@
-const rl = @import("raylib");
-
 const core = @import("core.zig");
+const float = core.float;
+const rl = core.rl;
 const screen = core.screen;
 const Position = core.Position;
-const float = core.float;
 
 const Platfrom = @This();
 

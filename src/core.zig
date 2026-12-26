@@ -7,6 +7,7 @@ pub const Player = @import("Player.zig");
 pub const Properties = @import("Properties.zig");
 pub const rl = @import("rl.zig");
 pub const screen = @import("screen.zig");
+pub const Textures = @import("Textures.zig");
 pub const World = @import("World.zig");
 
 pub const float = f64;

@@ -3,12 +3,13 @@ const Io = std.Io;
 
 const core = @import("core.zig");
 const GameLayer = core.GameLayer;
-const Player = core.Player;
 const Platform = core.Platfrom;
+const Player = core.Player;
 const Position = core.Position;
+const Textures = core.Textures;
 const screen = core.screen;
 
-pub fn loadGameLevel(io: Io, file_path: []const u8, layer: *GameLayer) !void {
+pub fn loadGameLevel(io: Io, textures: *const Textures, file_path: []const u8, layer: *GameLayer) !void {
     var buffer: [screen.Vector.map_tile_size.h * screen.Vector.map_tile_size.v + screen.Vector.map_tile_size.v]u8 = undefined;
     const map = try std.Io.Dir.cwd().readFile(io, file_path, &buffer);
     var lines = std.mem.splitScalar(u8, map, '\n');
@@ -24,7 +25,7 @@ pub fn loadGameLevel(io: Io, file_path: []const u8, layer: *GameLayer) !void {
             ));
             switch (tile) {
                 'P' => layer.entities[entity_id] = .{
-                    .player = .new(position, true),
+                    .player = .new(position, true, textures.penguin),
                 },
                 '-' => layer.entities[entity_id] = .{
                     .platform = Platform{

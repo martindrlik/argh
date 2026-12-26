@@ -2,28 +2,29 @@ const std = @import("std");
 const Io = std.Io;
 
 const core = @import("core.zig");
+const float = core.float;
+const rl = core.rl;
+const screen = core.screen;
+const Camera2D = rl.Camera2D;
 const Entity = core.Entity;
 const GameLayer = core.GameLayer;
 const HCollision = core.HCollision;
 const Layer = core.Layer;
 const Player = core.Player;
 const Position = core.Position;
+const Textures = core.Textures;
 const VCollision = core.VCollision;
-const float = core.float;
-const rl = core.rl;
-const screen = core.screen;
-const Camera2D = rl.Camera2D;
 
 const World = @This();
 
 camera: Camera2D,
 layers: [1]Layer,
 
-pub fn init(io: Io, level_file_path: []const u8) !World {
+pub fn init(io: Io, textures: *const Textures, level_file_path: []const u8) !World {
     var world: World = .{
         .camera = cameraInit(),
         .layers = .{
-            .{ .game = try .load(io, level_file_path) },
+            .{ .game = try .load(io, textures, level_file_path) },
         },
     };
 

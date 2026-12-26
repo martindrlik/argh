@@ -1,12 +1,15 @@
 const rl = @import("raylib");
 pub const Camera2D = rl.Camera2D;
 pub const Rectangle = rl.Rectangle;
+pub const Texture2D = rl.Texture2D;
 pub const beginDrawing = rl.beginDrawing;
 pub const beginMode2D = rl.beginMode2D;
 pub const clearBackground = rl.clearBackground;
 pub const closeWindow = rl.closeWindow;
 pub const drawRectangleLinesEx = rl.drawRectangleLinesEx;
+pub const drawRectangleRec = rl.drawRectangleRec;
 pub const drawTexture = rl.drawTexture;
+pub const drawTextureRec = rl.drawTextureRec;
 pub const endDrawing = rl.endDrawing;
 pub const endMode2D = rl.endMode2D;
 pub const frameTime = rl.getFrameTime;

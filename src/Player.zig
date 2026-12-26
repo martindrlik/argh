@@ -261,7 +261,10 @@ pub fn draw(
     self: *const Player,
     alpha: float,
 ) void {
-    const rec = self.position.screenRectangle(self.properties.size, alpha);
+    const rec = self.position.screenRectangle(
+        self.properties.size,
+        alpha,
+    );
 
     const frame: u8 = if (!self.isWalking())
         0
@@ -280,7 +283,10 @@ pub fn draw(
     rl.drawTextureRec(
         self.texture,
         source,
-        .{ .x = rec.x, .y = rec.y },
+        .{
+            .x = rec.x + (rec.width - source.width) / 2,
+            .y = rec.y + rec.height - source.height,
+        },
         .white,
     );
 }

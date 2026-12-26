@@ -24,8 +24,18 @@ pub fn loadGameLevel(io: Io, textures: *const Textures, file_path: []const u8, l
                 current_v * screen.Vector.tile.v,
             ));
             switch (tile) {
-                'P' => layer.entities[entity_id] = .{
-                    .player = .new(position, true, textures.penguin),
+                'P' => {
+                    const tile_size = core.Vector.fromScreenVector(.tile);
+                    const size = core.Properties.player.floatSize();
+
+                    const spawn = Position.new(.{
+                        .h = position.current.h + (tile_size.h - size.h) / 2,
+                        .v = position.current.v + tile_size.v - size.v,
+                    });
+
+                    layer.entities[entity_id] = .{
+                        .player = .new(spawn, true, textures.penguin),
+                    };
                 },
                 '-' => layer.entities[entity_id] = .{
                     .platform = Platform{

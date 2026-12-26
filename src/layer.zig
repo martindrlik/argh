@@ -16,7 +16,7 @@ pub const Layer = union(enum) {
 
     pub fn physicsStep(self: *Layer) void {
         switch (self.*) {
-            .game => |*game| game.physicsStep(self),
+            .game => |*game| game.physicsStep(),
         }
     }
 

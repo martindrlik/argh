@@ -31,7 +31,7 @@ pub const player = Properties{
     .jump_time_to_peak = 0.4,
     .max_fall_speed = 600,
     .move_speed = 250,
-    .size = .tile,
+    .size = .new(24, 30),
 };
 
 pub fn gravity(self: *const Properties, vertical_velocity: float) float {

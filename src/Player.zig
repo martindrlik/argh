@@ -40,6 +40,8 @@ texture: rl.Texture2D,
 velocity: Vector,
 walk_time: float = 0,
 
+show_collision_box: bool = false,
+
 pub fn new(position: Position, is_grounded: bool, texture: rl.Texture2D) Player {
     return .{
         .input = .none,
@@ -289,6 +291,19 @@ pub fn draw(
         },
         .white,
     );
+    if (self.show_collision_box) {
+        // interpolated collision box
+        rl.drawRectangleLinesEx(rec, 1, .green);
+
+        // physics collision box
+        const physics_rec: rl.Rectangle = .{
+            .x = @floatCast(self.position.current.h),
+            .y = @floatCast(self.position.current.v),
+            .width = rec.width,
+            .height = rec.height,
+        };
+        rl.drawRectangleLinesEx(physics_rec, 1, .red);
+    }
 }
 
 fn isWalking(self: *const Player) bool {

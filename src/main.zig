@@ -46,4 +46,7 @@ fn processPlayerInput(player: *Player) void {
     if (rl.isKeyReleased(.space)) {
         player.input.is_jump_released = true;
     }
+    if (rl.isKeyPressed(.b)) {
+        player.show_collision_box = !player.show_collision_box;
+    }
 }
